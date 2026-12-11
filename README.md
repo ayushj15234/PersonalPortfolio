@@ -6,7 +6,7 @@ A full-stack personal website showcasing my background, technical skills, and pr
 
 ## Features
 
-- **Project showcase:** Cards for [Viewpoint](https://github.com/ayushj15234/Viewpoint) and [UMD Simulator](https://github.com/Inika-T/UMDSimulator), with support for technology tags, external links, and expandable details.
+- **Project showcase:** Cards for projects, with support for technology tags, external links, and expandable details.
 - **Contact form:** Visitor messages are sent through Resend, with Pydantic validation, a hidden honeypot field, and IP-based rate limiting.
 - **Interactive navigation:** Scroll-aware section highlighting, animated section reveals, and a collapsible navigation menu.
 - **Accessible interactions:** Skip navigation, descriptive labels, and form error messages with sending, success and error states.
