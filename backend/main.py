@@ -63,7 +63,7 @@ class SavedMessage(ContactMessage):
 SKILLS = [
     SkillGroup(category="Languages", description="What I write in", items=["Java", "Python", "HTML", "CSS", "TypeScript", "JavaScript", "SQL"]),
     SkillGroup(category="Frameworks", description="What I build with", items=["React", "React Native", "Expo", "Three.js", "Node.js", "JUnit", "FastAPI"]),
-    SkillGroup(category="Tools", description="What I work in", items=["Eclipse", "GitHub", "VS Code", "Microsoft Office Suite", "IntelliJ", "Google Workspace", "Cloudflare", "SQLite", "Netlify", "Vercel"]),
+    SkillGroup(category="Tools", description="What I work in", items=["GitHub", "VS Code", "Microsoft Office Suite", "Google Workspace", "Cloudflare", "SQLite", "Netlify", "Vercel"]),
 ]
 
 PROJECTS = [

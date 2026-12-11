@@ -15,7 +15,7 @@ const linkedin = 'https://www.linkedin.com/in/ayushj8'
 const fallbackSkills = [
   { category: 'Languages', description: 'What I write in', items: ['Java', 'Python', 'HTML', 'CSS', 'TypeScript', 'JavaScript', 'SQL'] },
   { category: 'Frameworks', description: 'What I build with', items: ['React', 'React Native', 'Expo', 'Three.js', 'Node.js', 'JUnit', 'FastAPI'] },
-  { category: 'Tools', description: 'What I work in', items: ['Eclipse', 'GitHub', 'VS Code', 'Microsoft Office Suite', 'IntelliJ', 'Google Workspace', 'Cloudflare', 'SQLite', 'Netlify', 'Vercel'] },
+  { category: 'Tools', description: 'What I work in', items: ['GitHub', 'VS Code', 'Microsoft Office Suite', 'Google Workspace', 'Cloudflare', 'SQLite', 'Netlify', 'Vercel'] },
 ]
 const skillIcons = {
   Languages: 'M8 6 2 12l6 6m8-12 6 6-6 6m-2-14-4 16',
