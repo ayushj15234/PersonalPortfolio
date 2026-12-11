@@ -6,9 +6,8 @@ import ContactForm from './components/ContactForm'
 import Projects from './components/Projects'
 import { getJSON } from './api'
 import { projects } from './data/projects'
-import { education, experience, honors } from './data/resume'
 
-const navigation = [['skills', 'Skills'], ['about', 'About'], ['experience', 'Experience'], ['projects', 'Projects'], ['contact', 'Contact me']]
+const navigation = [['skills', 'Skills'], ['about', 'About'], ['projects', 'Projects'], ['contact', 'Contact me']]
 const email = 'ayushj8@terpmail.umd.edu'
 const github = 'https://github.com/ayushj15234'
 const linkedin = 'https://www.linkedin.com/in/ayushj8'
@@ -149,38 +148,6 @@ function App() {
           <div data-reveal>
             <p className="lead">I'm Ayush, a computer science and business analytics student at the University of Maryland.</p>
             <p className="description">I'm passionate about building useful applications and learning how business, technology, and AI connect. Outside of school, I love watching and playing sports, especially football, basketball, soccer, and baseball.</p>
-          </div>
-        </section>
-
-        <section id="experience" className="experience section" aria-labelledby="experience-title">
-          <h2 id="experience-title" data-reveal>Where I&apos;ve <em>been</em></h2>
-          <ol className="timeline">
-            {experience.map(({ role, org, dates, location, points }) => (
-              <li className="card role" key={org} data-reveal>
-                <div className="role-heading">
-                  <div><h3>{role}</h3><p className="role-org">{org}</p></div>
-                  <p className="role-meta"><span>{dates}</span><span>{location}</span></p>
-                </div>
-                <ul className="role-points">{points.map(point => <li key={point}>{point}</li>)}</ul>
-              </li>
-            ))}
-          </ol>
-          <div className="education-grid">
-            <article className="card education" data-reveal>
-              <h3>{education.school}</h3>
-              <p className="role-org">{education.degree}</p>
-              <dl className="facts">
-                <div><dt>Graduating</dt><dd>{education.dates}</dd></div>
-                <div><dt>GPA</dt><dd>{education.gpa}</dd></div>
-                <div><dt>Location</dt><dd>{education.location}</dd></div>
-                <div><dt>Affiliations</dt><dd>{education.affiliations.join(', ')}</dd></div>
-                <div className="coursework"><dt>Relevant coursework</dt><dd><ul className="skill-tags">{education.coursework.map(course => <li key={course}>{course}</li>)}</ul></dd></div>
-              </dl>
-            </article>
-            <article className="card honors" data-reveal>
-              <h3>Honors &amp; certifications</h3>
-              <ul>{honors.map(({ title, detail }) => <li key={title}><span>{title}</span>{detail}</li>)}</ul>
-            </article>
           </div>
         </section>
 

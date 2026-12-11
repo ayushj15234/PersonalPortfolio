@@ -28,7 +28,6 @@ export const projects = [
     icon: 'campus',
     category: 'Games',
     tags: ['React', 'Three.js', 'JavaScript', 'Cloudflare', 'SQLite'],
-    description: "A 1:1 walkable 3D replica of UMD's campus, procedurally generated from OpenStreetMap buildings and real elevation data, with real-time multiplayer for up to 8 players per lobby. Won the App Development Club bootcamp hackathon.",
-    details: "Co-developed with a team in Three.js, with a React UI for quests, vehicles, and an in-game time system. Multiplayer runs on a serverless Cloudflare backend: WebSocket-based Durable Objects, REST APIs, and a D1 SQLite database that stores global leaderboards behind Google OAuth sign-in.",
+    githubUrl: 'https://github.com/Inika-T/UMDSimulator',
   },
 ]
