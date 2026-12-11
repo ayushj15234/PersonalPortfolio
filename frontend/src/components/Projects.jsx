@@ -33,31 +33,14 @@ function ProjectDetails({ id }) {
 
 export default function Projects({ projects: fallbackProjects }) {
   const [projects, setProjects] = useState(fallbackProjects)
-  const [filter, setFilter] = useState('All')
-  const [filtered, setFiltered] = useState(null)
-  const categories = ['All', ...new Set(projects.map(project => project.category).filter(Boolean))]
-  // Use the API's answer for the current filter; filter locally while it loads or if the API is down.
-  const visibleProjects = filter === 'All' ? projects : filtered?.filter === filter && filtered.data ? filtered.data : projects.filter(project => project.category === filter)
 
   useEffect(() => {
     getJSON('/api/projects').then(data => data && setProjects(data))
   }, [])
 
-  useEffect(() => {
-    if (filter === 'All') return
-    getJSON(`/api/projects?category=${encodeURIComponent(filter)}`).then(data => setFiltered({ filter, data }))
-  }, [filter])
-
   return (
     <section id="projects" className="projects section" aria-labelledby="projects-title">
-      <div className="section-heading" data-reveal>
-        <h2 id="projects-title">Things I&apos;ve <em>built</em></h2>
-        {categories.length > 2 && (
-          <div className="project-filters" aria-label="Filter projects">
-            {categories.map(category => <button type="button" key={category} aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}</button>)}
-          </div>
-        )}
-      </div>
+      <h2 id="projects-title" data-reveal>Things I&apos;ve <em>built</em></h2>
       {projects.length === 0 ? (
         <div className="projects-empty card">
           <svg className="project-symbol" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="5" /><path d="M5 17h38M12 12.5h.1m4 0h.1M18 24l-5 5 5 5m12-10 5 5-5 5m-5-12-3 14" /></svg>
@@ -66,7 +49,7 @@ export default function Projects({ projects: fallbackProjects }) {
         </div>
       ) : (
         <div className="project-list" aria-live="polite">
-          {visibleProjects.map(project => (
+          {projects.map(project => (
             <article className={`project card ${project.image ? 'has-image' : ''}`} key={project.id || project.title}>
               {project.image && <div className="project-image"><img src={project.image} alt={`${project.title} preview`} loading="lazy" /></div>}
               <div className="project-content">

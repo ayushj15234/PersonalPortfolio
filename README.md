@@ -6,7 +6,7 @@ A full-stack personal website showcasing my background, technical skills, and pr
 
 ## Features
 
-- **Project showcase:** Project cards support technology tags, external links, expandable details, and category filters when multiple categories are available.
+- **Project showcase:** Project cards support technology tags, external links, and expandable details.
 - **Contact form:** Visitor messages are sent through Resend, with Pydantic validation, a hidden honeypot field, and IP-based rate limiting.
 - **Interactive navigation:** Scroll-aware section highlighting, animated section reveals, and a collapsible navigation menu.
 - **Accessible interactions:** Skip navigation, descriptive labels, and form error messages with sending, success and error states.
@@ -138,7 +138,7 @@ The test suite covers skills and project responses, project lookup and filtering
 - **Styling:** Update `frontend/src/App.css` and `frontend/src/index.css`.
 - **Project images:** Place images in `frontend/public/projects/` and reference them using paths such as `/projects/my-project.png`.
 
-Project entries support `id`, `title`, `description`, `category`, `tags`, `image`, `liveUrl`, `githubUrl`, and `details`. Category filter controls appear when projects span at least two categories.
+Project entries support `id`, `title`, `description`, `category`, `tags`, `image`, `liveUrl`, `githubUrl`, and `details`. The site does not display `category`; the API uses it for filtering.
 
 ## Deployment Configuration
 

@@ -120,7 +120,7 @@ h1 {
 a:hover > .arrow-icon { transform: translateX(4px); }
 a:hover > .arrow-icon:has(path[d^='M5 19']) { transform: translate(3px, -3px); }
 
-.skills h2 { margin-bottom: 40px; }
+.skills h2, .projects h2 { margin-bottom: 40px; }
 .skill-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .skill-box { display: flex; flex-direction: column; min-height: 300px; padding: 32px; }
 .skill-box:hover { transform: translateY(-4px); }
@@ -207,16 +207,11 @@ h1.rise { animation-delay: 70ms; }
 /* Loading and error states for data from the API */
 
 /* Projects */
-.section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; }
 .projects-empty { display: flex; align-items: center; gap: 24px; padding: 34px; border-style: dashed; }
 .project-symbol { color: var(--blue); flex-shrink: 0; }
 .projects-empty h3 { margin: 0 0 6px; font: 400 24px/1.2 var(--display-font); }
 .projects-empty p { color: var(--muted); }
 .coming-soon { margin-left: auto; white-space: nowrap; color: var(--green); font: 12px/1.6 var(--ui-font); }
-.project-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.project-filters button { min-height: 44px; padding: 9px 16px; border: 1px solid #30455b; border-radius: 999px; background: transparent; color: var(--muted); font: 13px/1.6 var(--ui-font); }
-.project-filters button[aria-pressed='true'] { border-color: #3f7a63; background: #12271f; color: var(--green); }
-.project-filters button:hover { color: var(--green); }
 .project-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 20px; }
 .project { padding: 30px; }
 .project:hover { transform: translateY(-4px); }

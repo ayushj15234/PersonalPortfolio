@@ -5,7 +5,6 @@
 //   id: 'my-project',
 //   title: 'My project',
 //   description: 'What it does and the problem it solves.',
-//   category: 'Web apps',
 //   tags: ['React', 'CSS'],
 //   image: '/projects/my-app.png',
 //   liveUrl: 'https://your-project.com',
@@ -18,7 +17,6 @@ export const projects = [
     title: 'Viewpoint',
     icon: 'mountain',
     description: '', // Add your description here later.
-    category: 'Mobile apps',
     tags: ['React Native', 'Expo'],
     githubUrl: 'https://github.com/ayushj15234/Viewpoint',
   },
@@ -26,7 +24,6 @@ export const projects = [
     id: 'umd-simulator',
     title: 'UMD Simulator',
     icon: 'campus',
-    category: 'Games',
     tags: ['React', 'Three.js', 'JavaScript', 'Cloudflare', 'SQLite'],
     githubUrl: 'https://github.com/Inika-T/UMDSimulator',
   },
