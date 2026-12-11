@@ -6,7 +6,7 @@ A full-stack personal website showcasing my background, technical skills, and pr
 
 ## Features
 
-- **Project showcase:** Project cards support technology tags, external links, and expandable details.
+- **Project showcase:** Cards for [Viewpoint](https://github.com/ayushj15234/Viewpoint) and [UMD Simulator](https://github.com/Inika-T/UMDSimulator), with support for technology tags, external links, and expandable details.
 - **Contact form:** Visitor messages are sent through Resend, with Pydantic validation, a hidden honeypot field, and IP-based rate limiting.
 - **Interactive navigation:** Scroll-aware section highlighting, animated section reveals, and a collapsible navigation menu.
 - **Accessible interactions:** Skip navigation, descriptive labels, and form error messages with sending, success and error states.
@@ -18,6 +18,7 @@ A full-stack personal website showcasing my background, technical skills, and pr
 | Frontend | React, JavaScript, HTML, CSS |
 | Backend | Python, FastAPI, Pydantic |
 | Email | Resend |
+| Hosting | Netlify (frontend), Render (backend) |
 | Development | Vite, ESLint, uv |
 | Backend testing | pytest, FastAPI TestClient, unittest.mock |
 
@@ -136,13 +137,14 @@ The test suite covers skills and project responses, project lookup and filtering
 - **Projects:** Update `PROJECTS` in `backend/main.py`, and the fallback copy in `frontend/src/data/projects.js`.
 - **Profile and navigation:** Edit `frontend/src/App.jsx`.
 - **Styling:** Update `frontend/src/App.css` and `frontend/src/index.css`.
-- **Project images:** Place images in `frontend/public/projects/` and reference them using paths such as `/projects/my-project.png`.
+- **Project icons:** Add an SVG path to `projectIcons` in `frontend/src/components/Projects.jsx`, then set the project's `icon` to its name. `mountain` and `campus` are available now.
+- **Project images:** Place images in `frontend/public/projects/` and reference them using paths such as `/projects/my-project.png`. The API's `Project` model has no `image` field yet, so add one in `backend/main.py` first; otherwise the image disappears once the API responds.
 
-Project entries support `id`, `title`, `description`, `category`, `tags`, `image`, `liveUrl`, `githubUrl`, and `details`. The site does not display `category`; the API uses it for filtering.
+Project entries support `id`, `title`, `description`, `tags`, `icon`, `liveUrl`, `githubUrl`, and `details`. Backend entries can also set `category`, which the API uses for filtering and the site does not display.
 
 ## Deployment Configuration
 
-Deploy the frontend and backend separately; the frontend deploys to Netlify using `netlify.toml`, which builds from `frontend/`. Set `VITE_API_URL` to the deployed backend URL before building the frontend, and add the deployed frontend origin to the backend's comma-separated `ALLOWED_ORIGINS` setting.
+The frontend and backend deploy separately, and both redeploy when `main` is updated. The frontend deploys to Netlify using `netlify.toml`, which builds from `frontend/`; the backend runs on Render. Set `VITE_API_URL` to the deployed backend URL before building the frontend, and add the deployed frontend origin to the backend's comma-separated `ALLOWED_ORIGINS` setting.
 
 Keep `RESEND_API_KEY`, `CONTACT_TO`, and `CONTACT_FROM` in the backend environment. The current in-memory rate limiter is intended for a single server process; a multi-instance deployment needs shared rate-limit storage.
 
