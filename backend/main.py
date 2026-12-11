@@ -61,13 +61,21 @@ class SavedMessage(ContactMessage):
 
 # In-memory "database": anything not hardcoded here is lost when the server restarts.
 SKILLS = [
-    SkillGroup(category="Languages", description="What I write in", items=["Java", "Python", "HTML", "CSS", "TypeScript", "JavaScript"]),
-    SkillGroup(category="Frameworks", description="What I build with", items=["React", "React Native", "Expo", "Node.js", "JUnit", "FastAPI"]),
-    SkillGroup(category="Tools", description="What I work in", items=["Eclipse", "GitHub", "VS Code", "Microsoft Office Suite", "IntelliJ"]),
+    SkillGroup(category="Languages", description="What I write in", items=["Java", "Python", "HTML", "CSS", "TypeScript", "JavaScript", "SQL"]),
+    SkillGroup(category="Frameworks", description="What I build with", items=["React", "React Native", "Expo", "Three.js", "Node.js", "JUnit", "FastAPI"]),
+    SkillGroup(category="Tools", description="What I work in", items=["Eclipse", "GitHub", "VS Code", "Microsoft Office Suite", "IntelliJ", "Google Workspace", "Cloudflare", "SQLite", "Netlify", "Vercel"]),
 ]
 
 PROJECTS = [
     Project(id="viewpoint", title="Viewpoint", category="Mobile apps", tags=["React Native", "Expo"], githubUrl="https://github.com/ayushj15234/Viewpoint", icon="mountain"),
+    Project(
+        id="umd-simulator",
+        title="UMD Simulator",
+        category="Games",
+        tags=["React", "Three.js", "JavaScript", "Cloudflare", "SQLite"],
+        description="A 1:1 walkable 3D replica of UMD's campus, procedurally generated from OpenStreetMap buildings and real elevation data, with real-time multiplayer for up to 8 players per lobby. Won the App Development Club bootcamp hackathon.",
+        details="Co-developed with a team in Three.js, with a React UI for quests, vehicles, and an in-game time system. Multiplayer runs on a serverless Cloudflare backend: WebSocket-based Durable Objects, REST APIs, and a D1 SQLite database that stores global leaderboards behind Google OAuth sign-in.",
+    ),
 ]
 
 MESSAGES: list[SavedMessage] = [

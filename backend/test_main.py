@@ -20,7 +20,8 @@ def test_skills_and_projects():
 
 def test_projects_filter_by_category():
     assert [p["id"] for p in client.get("/api/projects", params={"category": "mobile apps"}).json()] == ["viewpoint"]
-    assert client.get("/api/projects", params={"category": "games"}).json() == []
+    assert [p["id"] for p in client.get("/api/projects", params={"category": "games"}).json()] == ["umd-simulator"]
+    assert client.get("/api/projects", params={"category": "desktop apps"}).json() == []
 
 
 def test_get_one_project():

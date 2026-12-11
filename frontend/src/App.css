@@ -181,6 +181,11 @@ h1.rise { animation-delay: 70ms; }
 .skill-boxes.is-visible > :nth-child(2) { transition-delay: 90ms, 90ms, 0ms, 0ms; }
 .skill-boxes.is-visible > :nth-child(3) { transition-delay: 180ms, 180ms, 0ms, 0ms; }
 .skill-boxes.is-visible > :hover { transform: translateY(-4px); transition-delay: 0ms; }
+/* Roles follow the same deal, top to bottom. */
+.timeline > * { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease), transform 700ms var(--ease), border-color 240ms, box-shadow 400ms var(--ease); }
+.timeline.is-visible > * { opacity: 1; transform: none; }
+.timeline.is-visible > :nth-child(2) { transition-delay: 90ms, 90ms, 0ms, 0ms; }
+.timeline.is-visible > :nth-child(3) { transition-delay: 180ms, 180ms, 0ms, 0ms; }
 
 /* Cards: a soft glow follows the pointer. */
 .card {
@@ -236,6 +241,26 @@ h1.rise { animation-delay: 70ms; }
 .project details { margin-top: 16px; }
 .project summary { cursor: pointer; min-height: 44px; padding: 10px 0; color: #c2cedb; font: 13px/1.6 var(--ui-font); }
 .project details p { padding: 8px 0; }
+
+/* Experience and education */
+.experience h2 { margin-bottom: 40px; }
+.timeline { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.role { display: grid; grid-template-columns: minmax(220px, 1fr) 2.2fr; gap: 16px 48px; padding: 30px; }
+.role h3, .education h3 { font: 400 clamp(26px, 2.4vw, 32px)/1.15 var(--display-font); letter-spacing: -.02em; }
+.role-org { margin-top: 6px; color: var(--blue); font: 15px/1.5 var(--ui-font); }
+.role-meta { display: grid; gap: 2px; margin-top: 14px; color: #8193a8; font: 13px/1.6 var(--ui-font); }
+.role-points { display: grid; gap: 10px; margin: 0; padding-left: 18px; color: var(--muted); font-size: 16px; line-height: 1.75; }
+.role-points li::marker { color: var(--green); }
+.education-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 16px; }
+.education, .honors { padding: 30px; }
+.eyebrow { margin-bottom: 14px; color: #8193a8; font: 500 12px/1.6 var(--ui-font); letter-spacing: .08em; text-transform: uppercase; }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 24px; margin: 26px 0 28px; }
+.facts dt { color: #8193a8; font: 12px/1.6 var(--ui-font); }
+.facts dd { margin: 2px 0 0; font: 15px/1.5 var(--ui-font); font-variant-numeric: tabular-nums; }
+.honors ul { margin: 0; padding: 0; list-style: none; }
+.honors li { padding: 14px 0; border-top: 1px solid var(--line); color: #8193a8; font: 13px/1.6 var(--ui-font); }
+.honors li:last-child { padding-bottom: 0; }
+.honors li span { display: block; margin-bottom: 2px; color: var(--text); font: 400 19px/1.35 var(--display-font); }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: 1fr 1.1fr; align-items: start; gap: 48px 64px; }
@@ -298,6 +323,7 @@ footer a:hover > .arrow-icon { transform: rotate(-90deg) translateX(3px); }
   .hero-text { max-width: 620px; }
   .about, .contact { grid-template-columns: 1fr; gap: 28px; }
   .skill-boxes { grid-template-columns: 1fr; }
+  .role, .education-grid { grid-template-columns: 1fr; }
   .skill-box { min-height: 0; }
   .project.has-image { grid-template-columns: 1fr; gap: 24px; }
   .project-image { order: 0; }
@@ -322,7 +348,7 @@ footer a:hover > .arrow-icon { transform: rotate(-90deg) translateX(3px); }
   .school { font-size: 18px; }
   .description { font-size: 17px; }
   .section { padding: 64px 0; }
-  .project { padding: 24px; }
+  .project, .role, .education, .honors { padding: 24px; }
   .project-list { grid-template-columns: 1fr; }
   .projects-empty { flex-wrap: wrap; gap: 16px; padding: 24px; }
   .coming-soon { margin: 0; }
@@ -331,7 +357,7 @@ footer a:hover > .arrow-icon { transform: rotate(-90deg) translateX(3px); }
 @media (prefers-reduced-motion: reduce) {
   .rise, .hero-image.rise { animation: none; }
   .photo-frame { transform: none; }
-  [data-reveal], .skill-boxes > * { transform: none !important; transition: opacity 300ms ease; }
+  [data-reveal], .skill-boxes > *, .timeline > * { transform: none !important; transition: opacity 300ms ease; }
   .skill-icon { transition: none; }
   .card, .card:hover, .arrow-icon, .skill-tags li, .project-image img, .project-mountain { transform: none !important; }
   nav.is-open { animation-name: fade-in; }

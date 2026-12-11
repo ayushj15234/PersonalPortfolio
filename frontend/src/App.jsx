@@ -6,15 +6,17 @@ import ContactForm from './components/ContactForm'
 import Projects from './components/Projects'
 import { getJSON } from './api'
 import { projects } from './data/projects'
+import { education, experience, honors } from './data/resume'
 
-const navigation = [['skills', 'Skills'], ['about', 'About'], ['projects', 'Projects'], ['contact', 'Contact me']]
+const navigation = [['skills', 'Skills'], ['about', 'About'], ['experience', 'Experience'], ['projects', 'Projects'], ['contact', 'Contact me']]
 const email = 'ayushj8@terpmail.umd.edu'
 const github = 'https://github.com/ayushj15234'
+const linkedin = 'https://www.linkedin.com/in/ayushj8'
 // Shown until GET /api/skills answers, and kept if the API is unreachable.
 const fallbackSkills = [
-  { category: 'Languages', description: 'What I write in', items: ['Java', 'Python', 'HTML', 'CSS', 'TypeScript', 'JavaScript'] },
-  { category: 'Frameworks', description: 'What I build with', items: ['React', 'React Native', 'Expo', 'Node.js', 'JUnit', 'FastAPI'] },
-  { category: 'Tools', description: 'What I work in', items: ['Eclipse', 'GitHub', 'VS Code', 'Microsoft Office Suite', 'IntelliJ'] },
+  { category: 'Languages', description: 'What I write in', items: ['Java', 'Python', 'HTML', 'CSS', 'TypeScript', 'JavaScript', 'SQL'] },
+  { category: 'Frameworks', description: 'What I build with', items: ['React', 'React Native', 'Expo', 'Three.js', 'Node.js', 'JUnit', 'FastAPI'] },
+  { category: 'Tools', description: 'What I work in', items: ['Eclipse', 'GitHub', 'VS Code', 'Microsoft Office Suite', 'IntelliJ', 'Google Workspace', 'Cloudflare', 'SQLite', 'Netlify', 'Vercel'] },
 ]
 const skillIcons = {
   Languages: 'M8 6 2 12l6 6m8-12 6 6-6 6m-2-14-4 16',
@@ -150,6 +152,40 @@ function App() {
           </div>
         </section>
 
+        <section id="experience" className="experience section" aria-labelledby="experience-title">
+          <h2 id="experience-title" data-reveal>Where I&apos;ve <em>been</em></h2>
+          <ol className="timeline" data-reveal>
+            {experience.map(({ role, org, dates, location, points }) => (
+              <li className="card role" key={org}>
+                <div className="role-heading">
+                  <div><h3>{role}</h3><p className="role-org">{org}</p></div>
+                  <p className="role-meta"><span>{dates}</span><span>{location}</span></p>
+                </div>
+                <ul className="role-points">{points.map(point => <li key={point}>{point}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+          <div className="education-grid" data-reveal>
+            <article className="card education">
+              <p className="eyebrow">Education</p>
+              <h3>{education.school}</h3>
+              <p className="role-org">{education.degree}</p>
+              <dl className="facts">
+                <div><dt>Graduating</dt><dd>{education.dates}</dd></div>
+                <div><dt>GPA</dt><dd>{education.gpa}</dd></div>
+                <div><dt>Location</dt><dd>{education.location}</dd></div>
+                <div><dt>Affiliations</dt><dd>{education.affiliations.join(', ')}</dd></div>
+              </dl>
+              <p className="eyebrow">Relevant coursework</p>
+              <ul className="skill-tags">{education.coursework.map(course => <li key={course}>{course}</li>)}</ul>
+            </article>
+            <article className="card honors">
+              <p className="eyebrow">Honors &amp; certifications</p>
+              <ul>{honors.map(({ title, detail }) => <li key={title}><span>{title}</span>{detail}</li>)}</ul>
+            </article>
+          </div>
+        </section>
+
         <Projects projects={projects} />
 
         <section id="contact" className="contact section" aria-labelledby="contact-title">
@@ -158,6 +194,7 @@ function App() {
             <p className="description">Interested in learning and building something together? Send me a message, or reach me directly.</p>
             <a className="card contact-card" href={`mailto:${email}`}><span>Send me an email</span>{email}<Arrow diagonal /></a>
             <a className="card contact-card" href={github} target="_blank" rel="noopener noreferrer"><span>GitHub</span>github.com/ayushj15234<Arrow diagonal /><span className="sr-only"> (opens in a new tab)</span></a>
+            <a className="card contact-card" href={linkedin} target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>linkedin.com/in/ayushj8<Arrow diagonal /><span className="sr-only"> (opens in a new tab)</span></a>
             <button className="copy-email" type="button" onClick={copyEmail}>Copy email address<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V4H4v11h4"/></svg></button>
             <p className="copy-status" role="status">{copyStatus}</p>
           </div>
