@@ -46,8 +46,8 @@ export const education = {
 }
 
 export const honors = [
-  { title: 'Presidential Scholarship', detail: 'Scholarship' },
-  { title: 'Sammamish Independent Youth Journalism Scholarship', detail: 'Scholarship' },
+  { title: 'Presidential Scholarship' },
+  { title: 'Sammamish Independent Youth Journalism Scholarship' },
   { title: 'Basic Java Certification', detail: 'HackerRank · June 2026' },
   { title: 'Enterprise Product Management Fundamentals', detail: 'Microsoft · Sep. 2026' },
 ]

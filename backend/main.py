@@ -71,6 +71,7 @@ PROJECTS = [
     Project(
         id="umd-simulator",
         title="UMD Simulator",
+        icon="campus",
         category="Games",
         tags=["React", "Three.js", "JavaScript", "Cloudflare", "SQLite"],
         description="A 1:1 walkable 3D replica of UMD's campus, procedurally generated from OpenStreetMap buildings and real elevation data, with real-time multiplayer for up to 8 players per lobby. Won the App Development Club bootcamp hackathon.",

@@ -154,9 +154,9 @@ function App() {
 
         <section id="experience" className="experience section" aria-labelledby="experience-title">
           <h2 id="experience-title" data-reveal>Where I&apos;ve <em>been</em></h2>
-          <ol className="timeline" data-reveal>
+          <ol className="timeline">
             {experience.map(({ role, org, dates, location, points }) => (
-              <li className="card role" key={org}>
+              <li className="card role" key={org} data-reveal>
                 <div className="role-heading">
                   <div><h3>{role}</h3><p className="role-org">{org}</p></div>
                   <p className="role-meta"><span>{dates}</span><span>{location}</span></p>
@@ -165,9 +165,8 @@ function App() {
               </li>
             ))}
           </ol>
-          <div className="education-grid" data-reveal>
-            <article className="card education">
-              <p className="eyebrow">Education</p>
+          <div className="education-grid">
+            <article className="card education" data-reveal>
               <h3>{education.school}</h3>
               <p className="role-org">{education.degree}</p>
               <dl className="facts">
@@ -175,12 +174,11 @@ function App() {
                 <div><dt>GPA</dt><dd>{education.gpa}</dd></div>
                 <div><dt>Location</dt><dd>{education.location}</dd></div>
                 <div><dt>Affiliations</dt><dd>{education.affiliations.join(', ')}</dd></div>
+                <div className="coursework"><dt>Relevant coursework</dt><dd><ul className="skill-tags">{education.coursework.map(course => <li key={course}>{course}</li>)}</ul></dd></div>
               </dl>
-              <p className="eyebrow">Relevant coursework</p>
-              <ul className="skill-tags">{education.coursework.map(course => <li key={course}>{course}</li>)}</ul>
             </article>
-            <article className="card honors">
-              <p className="eyebrow">Honors &amp; certifications</p>
+            <article className="card honors" data-reveal>
+              <h3>Honors &amp; certifications</h3>
               <ul>{honors.map(({ title, detail }) => <li key={title}><span>{title}</span>{detail}</li>)}</ul>
             </article>
           </div>

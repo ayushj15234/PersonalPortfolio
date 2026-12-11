@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react'
 import { getJSON } from '../api'
 import Arrow from './Arrow'
 
+const projectIcons = {
+  mountain: 'm4 38 15-27 9 16 5-9 11 20H4ZM14 20l5 4 5-4m5 5 4 3 4-3',
+  campus: 'M6 18 24 8l18 10H6Zm5 0v18m9-18v18m8-18v18m9-18v18M5 40v-4h38v4H5Z',
+}
+
 function ProjectLink({ href, children }) {
   if (!href || !/^https?:\/\//i.test(href)) return null
   return <a href={href} target="_blank" rel="noopener noreferrer">{children}<Arrow diagonal /><span className="sr-only"> (opens in a new tab)</span></a>
@@ -65,10 +70,9 @@ export default function Projects({ projects: fallbackProjects }) {
             <article className={`project card ${project.image ? 'has-image' : ''}`} key={project.id || project.title}>
               {project.image && <div className="project-image"><img src={project.image} alt={`${project.title} preview`} loading="lazy" /></div>}
               <div className="project-content">
-                {project.icon === 'mountain' && (
-                  <svg className="project-mountain" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="m4 38 15-27 9 16 5-9 11 20H4Z" />
-                    <path d="m14 20 5 4 5-4m5 5 4 3 4-3" />
+                {projectIcons[project.icon] && (
+                  <svg className="project-icon" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d={projectIcons[project.icon]} />
                   </svg>
                 )}
                 <h3>{project.title}</h3>
